@@ -1,3 +1,5 @@
+
+
 <!DOCTYPE html>
 <html class="writer-html5" lang="en" data-content_root="../">
 <head>
@@ -5,19 +7,15 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tutorial 2: Plotting functions &mdash; ILEX 1.0.0 documentation</title>
-      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
 
   
-  <!--[if lt IE 9]>
-    <script src="../_static/js/html5shiv.min.js"></script>
-  <![endif]-->
-  
-        <script src="../_static/jquery.js?v=5d32c60e"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../_static/documentation_options.js?v=8d563738"></script>
-        <script src="../_static/doctools.js?v=9a2dae69"></script>
-        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -62,6 +60,7 @@
 <li class="toctree-l2"><a class="reference internal" href="ilex_config.html">Tutorial 4: ILEX config files</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ilex_weighting.html">Tutorial 5: Weighting data in time/freq</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ilex_zapping.html">Tutorial 6: Channel zapping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ilex_dedisperse.html">Extra: Dedisperse FRB data using ILEX and SHRINE</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ilex_scripts.html">ILEX scripts</a></li>
 </ul>
 </li>
@@ -102,31 +101,35 @@ it as an argument in any of the plotting methods. To save a <code class="docutil
 <p>The <code class="docutils literal notranslate"><span class="pre">FRB.plot_data()</span></code> method is the most generic plotting method in ILEX but also the most versatile by allowing the user
 to plot any combination of Stokes data products at once.</p>
 <p>Lets start by plotting the Stokes total intensity data (<em>I</em>).</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">ilex.frb</span> <span class="kn">import</span> <span class="n">FRB</span>
-<span class="n">frb</span> <span class="o">=</span> <span class="n">FRB</span><span class="p">(</span><span class="s2">&quot;./examples/VELA240621.yaml&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">ilex.frb</span><span class="w"> </span><span class="kn">import</span> <span class="n">FRB</span>
+<span class="n">frb</span> <span class="o">=</span> <span class="n">FRB</span><span class="p">(</span><span class="s2">"./examples/VELA240621.yaml"</span><span class="p">)</span>
 
 <span class="n">frb</span><span class="o">.</span><span class="n">plot_data</span><span class="p">()</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../_images/VELAexample_tI_dsI.png"><img alt="../_images/VELAexample_tI_dsI.png" src="../_images/VELAexample_tI_dsI.png" style="width: 720pt;" /></a>
+<a class="reference internal image-reference" href="../_images/VELAexample_tI_dsI.png"><img alt="../_images/VELAexample_tI_dsI.png" src="../_images/VELAexample_tI_dsI.png" style="width: 720pt;" />
+</a>
 <p>We can specify the type of products to plot using the <code class="docutils literal notranslate"><span class="pre">data</span></code> argument. Lets plot the total intensity dynspec and Stokes
 <em>I</em>, <em>L</em> and <em>V</em> time series profiles. First we will set <code class="docutils literal notranslate"><span class="pre">t_crop</span> <span class="pre">=</span> <span class="pre">[40.0,</span> <span class="pre">50.0]</span></code>. We will also change the amount of padding
 added to the time crop when plotting the data, i.e. <code class="docutils literal notranslate"><span class="pre">plot_tpad</span> <span class="pre">=</span> <span class="pre">5.0</span></code>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">frb</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">t_crop</span> <span class="o">=</span> <span class="p">[</span><span class="mf">40.0</span><span class="p">,</span> <span class="mf">50.0</span><span class="p">])</span>
-<span class="n">frb</span><span class="o">.</span><span class="n">plot_data</span><span class="p">(</span><span class="n">data</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;tILV&#39;</span><span class="p">,</span> <span class="s1">&#39;dsI&#39;</span><span class="p">])</span>
+<span class="n">frb</span><span class="o">.</span><span class="n">plot_data</span><span class="p">(</span><span class="n">data</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'tILV'</span><span class="p">,</span> <span class="s1">'dsI'</span><span class="p">])</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../_images/VELAexample_tILV_dsI.png"><img alt="../_images/VELAexample_tILV_dsI.png" src="../_images/VELAexample_tILV_dsI.png" style="width: 720pt;" /></a>
+<a class="reference internal image-reference" href="../_images/VELAexample_tILV_dsI.png"><img alt="../_images/VELAexample_tILV_dsI.png" src="../_images/VELAexample_tILV_dsI.png" style="width: 720pt;" />
+</a>
 <p>In the above figure the red highlighted region denotes the time crop <code class="docutils literal notranslate"><span class="pre">t_crop</span></code>.</p>
 <p>We can change the layout of the plots in case multiple dynamic spectra are ploted. For example</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">frb</span><span class="o">.</span><span class="n">plot_data</span><span class="p">(</span><span class="n">data</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;tIQUV&#39;</span><span class="p">,</span> <span class="s1">&#39;dsIQUV&#39;</span><span class="p">,</span> <span class="s1">&#39;fIQUV&#39;</span><span class="p">],</span> <span class="n">layout</span> <span class="o">=</span> <span class="s2">&quot;horizontal&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">frb</span><span class="o">.</span><span class="n">plot_data</span><span class="p">(</span><span class="n">data</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'tIQUV'</span><span class="p">,</span> <span class="s1">'dsIQUV'</span><span class="p">,</span> <span class="s1">'fIQUV'</span><span class="p">],</span> <span class="n">layout</span> <span class="o">=</span> <span class="s2">"horizontal"</span><span class="p">)</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../_images/VELAexample_fIQUV_tIQUV_dsIQUV.png"><img alt="../_images/VELAexample_fIQUV_tIQUV_dsIQUV.png" src="../_images/VELAexample_fIQUV_tIQUV_dsIQUV.png" style="width: 720pt;" /></a>
+<a class="reference internal image-reference" href="../_images/VELAexample_fIQUV_tIQUV_dsIQUV.png"><img alt="../_images/VELAexample_fIQUV_tIQUV_dsIQUV.png" src="../_images/VELAexample_fIQUV_tIQUV_dsIQUV.png" style="width: 720pt;" />
+</a>
 <p>the <code class="docutils literal notranslate"><span class="pre">layout</span> <span class="pre">=</span> <span class="pre">horizontal</span></code> argument will plot the dynamic spectra along the horizontal direction. The frequency data products, i.e. <code class="docutils literal notranslate"><span class="pre">fIQUV</span></code>,
 will be placed on a single axes on the far right. If <code class="docutils literal notranslate"><span class="pre">layout</span> <span class="pre">=</span> <span class="pre">vertical</span></code> then the time data products will be placed on a single axes on top.</p>
 <p>You can also plot stokes fractions! Set <code class="docutils literal notranslate"><span class="pre">stk_ratio</span> <span class="pre">=</span> <span class="pre">True</span></code> to enable this, which requires specifying the off-pulse time crop <code class="docutils literal notranslate"><span class="pre">terr_crop</span></code>.</p>
-<a class="reference internal image-reference" href="Tutorials/VELAexample_tILV_dsI_ratio.png"><img alt="Tutorials/VELAexample_tILV_dsI_ratio.png" src="Tutorials/VELAexample_tILV_dsI_ratio.png" style="width: 720pt;" /></a>
+<a class="reference internal image-reference" href="Tutorials/VELAexample_tILV_dsI_ratio.png"><img alt="Tutorials/VELAexample_tILV_dsI_ratio.png" src="Tutorials/VELAexample_tILV_dsI_ratio.png" style="width: 720pt;" />
+</a>
 <p>In the code snippet above, <code class="docutils literal notranslate"><span class="pre">stk_sigma</span> <span class="pre">=</span> <span class="pre">3.0</span></code> will mask any samples with a <code class="docutils literal notranslate"><span class="pre">S/N</span> <span class="pre">&lt;</span> <span class="pre">3.0</span></code> (signal-to-noise).</p>
 </section>
 <section id="frb-plot-pa">
@@ -134,10 +137,11 @@ will be placed on a single axes on the far right. If <code class="docutils liter
 <p>This method is used to plot the polarisation position angle profile along with stokes data and the total intensity dynamic spectrum. We will need to set
 the Rotation Measure <code class="docutils literal notranslate"><span class="pre">RM</span> <span class="pre">=</span> <span class="pre">39.0</span></code>, which is the rough estimated value for Vela.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">frb</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">RM</span> <span class="o">=</span> <span class="mf">39.0</span><span class="p">)</span>
-<span class="n">frb</span><span class="o">.</span><span class="n">plot_PA</span><span class="p">(</span><span class="n">Ldebias_threshold</span> <span class="o">=</span> <span class="mf">3.0</span><span class="p">,</span> <span class="n">stk2plot</span> <span class="o">=</span> <span class="s2">&quot;ILV&quot;</span><span class="p">)</span>
+<span class="n">frb</span><span class="o">.</span><span class="n">plot_PA</span><span class="p">(</span><span class="n">Ldebias_threshold</span> <span class="o">=</span> <span class="mf">3.0</span><span class="p">,</span> <span class="n">stk2plot</span> <span class="o">=</span> <span class="s2">"ILV"</span><span class="p">)</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../_images/VELAexample_PA_mosaic.png"><img alt="../_images/VELAexample_PA_mosaic.png" src="../_images/VELAexample_PA_mosaic.png" style="width: 720pt;" /></a>
+<a class="reference internal image-reference" href="../_images/VELAexample_PA_mosaic.png"><img alt="../_images/VELAexample_PA_mosaic.png" src="../_images/VELAexample_PA_mosaic.png" style="width: 720pt;" />
+</a>
 </section>
 <section id="frb-plot-poincare">
 <h2><code class="docutils literal notranslate"><span class="pre">FRB.plot_poincare()</span></code><a class="headerlink" href="#frb-plot-poincare" title="Link to this heading"></a></h2>
@@ -145,7 +149,8 @@ the Rotation Measure <code class="docutils literal notranslate"><span class="pre
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">frb</span><span class="o">.</span><span class="n">plot_poincare</span><span class="p">(</span><span class="n">plot_model</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../_images/VELAexample_poincare.png"><img alt="../_images/VELAexample_poincare.png" src="../_images/VELAexample_poincare.png" style="width: 720pt;" /></a>
+<a class="reference internal image-reference" href="../_images/VELAexample_poincare.png"><img alt="../_images/VELAexample_poincare.png" src="../_images/VELAexample_poincare.png" style="width: 720pt;" />
+</a>
 <p>The red dashed line shows a polynomial fit of teh poincare track which we enabled using the argument <code class="docutils literal notranslate"><span class="pre">plot_model</span> <span class="pre">=</span> <span class="pre">True</span></code>.</p>
 </section>
 <section id="frb-plot-periodgram">
@@ -154,15 +159,17 @@ the Rotation Measure <code class="docutils literal notranslate"><span class="pre
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">frb</span><span class="o">.</span><span class="n">plot_periodgram</span><span class="p">(</span><span class="n">plot_log</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../_images/VELAexample_periodgram.png"><img alt="../_images/VELAexample_periodgram.png" src="../_images/VELAexample_periodgram.png" style="width: 720pt;" /></a>
+<a class="reference internal image-reference" href="../_images/VELAexample_periodgram.png"><img alt="../_images/VELAexample_periodgram.png" src="../_images/VELAexample_periodgram.png" style="width: 720pt;" />
+</a>
 </section>
 <section id="frb-plot-subbands">
 <h2><code class="docutils literal notranslate"><span class="pre">FRB.plot_subbands()</span></code><a class="headerlink" href="#frb-plot-subbands" title="Link to this heading"></a></h2>
 <p>We can plot Stokes data across multiple subbands.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">frb</span><span class="o">.</span><span class="n">plot_subbands</span><span class="p">(</span><span class="n">N</span> <span class="o">=</span> <span class="mi">5</span><span class="p">,</span> <span class="n">stk</span> <span class="o">=</span> <span class="s2">&quot;I&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">frb</span><span class="o">.</span><span class="n">plot_subbands</span><span class="p">(</span><span class="n">N</span> <span class="o">=</span> <span class="mi">5</span><span class="p">,</span> <span class="n">stk</span> <span class="o">=</span> <span class="s2">"I"</span><span class="p">)</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../_images/VELAexample_subbands.png"><img alt="../_images/VELAexample_subbands.png" src="../_images/VELAexample_subbands.png" style="width: 720pt;" /></a>
+<a class="reference internal image-reference" href="../_images/VELAexample_subbands.png"><img alt="../_images/VELAexample_subbands.png" src="../_images/VELAexample_subbands.png" style="width: 720pt;" />
+</a>
 </section>
 <section id="additional-plotting-methods">
 <h2><code class="docutils literal notranslate"><span class="pre">Additional</span> <span class="pre">plotting</span> <span class="pre">methods</span></code><a class="headerlink" href="#additional-plotting-methods" title="Link to this heading"></a></h2>

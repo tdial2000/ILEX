@@ -1,3 +1,5 @@
+
+
 <!DOCTYPE html>
 <html class="writer-html5" lang="en" data-content_root="../">
 <head>
@@ -5,19 +7,15 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tutorial 1: Loading data and basic plotting &mdash; ILEX 1.0.0 documentation</title>
-      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
 
   
-  <!--[if lt IE 9]>
-    <script src="../_static/js/html5shiv.min.js"></script>
-  <![endif]-->
-  
-        <script src="../_static/jquery.js?v=5d32c60e"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../_static/documentation_options.js?v=8d563738"></script>
-        <script src="../_static/doctools.js?v=9a2dae69"></script>
-        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -60,6 +58,7 @@
 <li class="toctree-l2"><a class="reference internal" href="ilex_config.html">Tutorial 4: ILEX config files</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ilex_weighting.html">Tutorial 5: Weighting data in time/freq</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ilex_zapping.html">Tutorial 6: Channel zapping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ilex_dedisperse.html">Extra: Dedisperse FRB data using ILEX and SHRINE</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ilex_scripts.html">ILEX scripts</a></li>
 </ul>
 </li>
@@ -100,14 +99,14 @@ of the FRB 20220610A, details of the FRB can be found in the following paper:</p
 <h2>Loading data<a class="headerlink" href="#loading-data" title="Link to this heading"></a></h2>
 <p>We will start by importing the ilex FRB class, this class holds all the useful functions we will need to study this
 FRB.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">ilex.frb</span> <span class="kn">import</span> <span class="n">FRB</span>
-<span class="kn">import</span> <span class="nn">matplotlib.pyplot</span> <span class="k">as</span> <span class="nn">plt</span>     <span class="c1"># for external plotting</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">ilex.frb</span><span class="w"> </span><span class="kn">import</span> <span class="n">FRB</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>     <span class="c1"># for external plotting</span>
 </pre></div>
 </div>
 <p>Then we will load in our FRB data. Example data can be found in <code class="docutils literal notranslate"><span class="pre">examples/</span></code>. For now we will load in
 the Stokes Power dynamic spectrum, i.e. <code class="docutils literal notranslate"><span class="pre">dsI</span></code></p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">frb</span> <span class="o">=</span> <span class="n">FRB</span><span class="p">(</span><span class="n">name</span> <span class="o">=</span> <span class="s2">&quot;FRB220610&quot;</span><span class="p">,</span> <span class="n">cfreq</span> <span class="o">=</span> <span class="mf">1271.5</span><span class="p">,</span> <span class="n">bw</span> <span class="o">=</span> <span class="mi">336</span><span class="p">,</span> <span class="n">dt</span> <span class="o">=</span> <span class="mf">50e-3</span><span class="p">,</span> <span class="n">df</span> <span class="o">=</span> <span class="mi">4</span><span class="p">)</span>
-<span class="n">frb</span><span class="o">.</span><span class="n">load_data</span><span class="p">(</span><span class="n">dsI</span> <span class="o">=</span> <span class="s2">&quot;examples/220610_dsI.npy&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">frb</span> <span class="o">=</span> <span class="n">FRB</span><span class="p">(</span><span class="n">name</span> <span class="o">=</span> <span class="s2">"FRB220610"</span><span class="p">,</span> <span class="n">cfreq</span> <span class="o">=</span> <span class="mf">1271.5</span><span class="p">,</span> <span class="n">bw</span> <span class="o">=</span> <span class="mi">336</span><span class="p">,</span> <span class="n">dt</span> <span class="o">=</span> <span class="mf">50e-3</span><span class="p">,</span> <span class="n">df</span> <span class="o">=</span> <span class="mi">4</span><span class="p">)</span>
+<span class="n">frb</span><span class="o">.</span><span class="n">load_data</span><span class="p">(</span><span class="n">dsI</span> <span class="o">=</span> <span class="s2">"examples/220610_dsI.npy"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>In the above code, we initialised an instance of the FRB class and named the instance <code class="docutils literal notranslate"><span class="pre">FRB220610</span></code>. FRB220610 has a
@@ -121,17 +120,19 @@ and MHz respectively</strong>.</p>
 <p>Now that the data is loaded in, we want to plot it. We can do so by simply calling the <code class="docutils literal notranslate"><span class="pre">.plot_data()</span></code> method.
 Here we are going to plot the full Stokes I dynamic spectrum. Make sure to set either <code class="docutils literal notranslate"><span class="pre">show_plots</span></code> or <code class="docutils literal notranslate"><span class="pre">save_plots</span></code>
 to <code class="docutils literal notranslate"><span class="pre">True</span></code> (<code class="docutils literal notranslate"><span class="pre">show_plots</span></code> enables interactive windows, <code class="docutils literal notranslate"><span class="pre">save_plots</span></code> saves png files of the plots)</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">frb</span><span class="o">.</span><span class="n">plot_data</span><span class="p">(</span><span class="s2">&quot;dsI&quot;</span><span class="p">,</span> <span class="n">show_plots</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">frb</span><span class="o">.</span><span class="n">plot_data</span><span class="p">(</span><span class="s2">"dsI"</span><span class="p">,</span> <span class="n">show_plots</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../_images/220610_dsI.png"><img alt="../_images/220610_dsI.png" src="../_images/220610_dsI.png" style="width: 720pt;" /></a>
+<a class="reference internal image-reference" href="../_images/220610_dsI.png"><img alt="../_images/220610_dsI.png" src="../_images/220610_dsI.png" style="width: 720pt;" />
+</a>
 <p>Everytime ILEX uses data for plotting, fitting etc. a crop is used, since FRBs are very narrow. To define a crop the <code class="docutils literal notranslate"><span class="pre">t_crop</span></code>
 and <code class="docutils literal notranslate"><span class="pre">f_crop</span></code> parameters must be specified. By default they are <code class="docutils literal notranslate"><span class="pre">[&quot;min&quot;,</span> <span class="pre">&quot;max&quot;]</span></code> which denotes the entire
 dynamic spectrum.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">frb</span><span class="o">.</span><span class="n">plot_data</span><span class="p">(</span><span class="s2">&quot;dsI&quot;</span><span class="p">,</span> <span class="n">t_crop</span> <span class="o">=</span> <span class="p">[</span><span class="mf">20.9</span><span class="p">,</span> <span class="mf">23.8</span><span class="p">],</span> <span class="n">f_crop</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1103.5</span><span class="p">,</span> <span class="mi">1200</span><span class="p">])</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">frb</span><span class="o">.</span><span class="n">plot_data</span><span class="p">(</span><span class="s2">"dsI"</span><span class="p">,</span> <span class="n">t_crop</span> <span class="o">=</span> <span class="p">[</span><span class="mf">20.9</span><span class="p">,</span> <span class="mf">23.8</span><span class="p">],</span> <span class="n">f_crop</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1103.5</span><span class="p">,</span> <span class="mi">1200</span><span class="p">])</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../_images/220610_dsI_crop.png"><img alt="../_images/220610_dsI_crop.png" src="../_images/220610_dsI_crop.png" style="width: 720pt;" /></a>
+<a class="reference internal image-reference" href="../_images/220610_dsI_crop.png"><img alt="../_images/220610_dsI_crop.png" src="../_images/220610_dsI_crop.png" style="width: 720pt;" />
+</a>
 <p>There are various other plotting functions that ILEX provides, however, for 99% of cases a user may want to create
 there own plots. In which case, ILEX can act more like a data container to retrieve processed data for plotting.</p>
 </section>
@@ -141,7 +142,7 @@ there own plots. In which case, ILEX can act more like a data container to retri
 As a simple excersise we will retrieve a crop of the above FRB and plot the stokes I time series profile.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># get time series profile</span>
 <span class="n">frb</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">t_crop</span> <span class="o">=</span> <span class="p">[</span><span class="mf">20.9</span><span class="p">,</span> <span class="mf">23.8</span><span class="p">],</span> <span class="n">f_crop</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1103.5</span><span class="p">,</span> <span class="mi">1200</span><span class="p">])</span>     <span class="c1"># set crop params, can also just pass these in the .get_data() method</span>
-<span class="n">tI</span> <span class="o">=</span> <span class="n">frb</span><span class="o">.</span><span class="n">get_data</span><span class="p">(</span><span class="n">data_list</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;tI&quot;</span><span class="p">],</span> <span class="n">get</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)[</span><span class="s1">&#39;tI&#39;</span><span class="p">]</span>     <span class="c1"># get data</span>
+<span class="n">tI</span> <span class="o">=</span> <span class="n">frb</span><span class="o">.</span><span class="n">get_data</span><span class="p">(</span><span class="n">data_list</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"tI"</span><span class="p">],</span> <span class="n">get</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)[</span><span class="s1">'tI'</span><span class="p">]</span>     <span class="c1"># get data</span>
 
 <span class="c1"># make x axis array</span>
 <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">*</span><span class="n">frb</span><span class="o">.</span><span class="n">par</span><span class="o">.</span><span class="n">t_lim</span><span class="p">,</span> <span class="n">tI</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
@@ -149,18 +150,19 @@ As a simple excersise we will retrieve a crop of the above FRB and plot the stok
 <span class="c1"># plot</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span> <span class="o">=</span> <span class="p">(</span><span class="mi">12</span><span class="p">,</span><span class="mi">8</span><span class="p">))</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">tI</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;Time [ms]&quot;</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;Flux Density (arb.)&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"Time [ms]"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"Flux Density (arb.)"</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../_images/220610_tI_crop.png"><img alt="../_images/220610_tI_crop.png" src="../_images/220610_tI_crop.png" style="width: 720pt;" /></a>
+<a class="reference internal image-reference" href="../_images/220610_tI_crop.png"><img alt="../_images/220610_tI_crop.png" src="../_images/220610_tI_crop.png" style="width: 720pt;" />
+</a>
 </section>
 <section id="saving-data">
 <h2>Saving data<a class="headerlink" href="#saving-data" title="Link to this heading"></a></h2>
 <p>Data crops can be saved to file. Note: you do not need to call the <code class="docutils literal notranslate"><span class="pre">.get_data()</span></code> method since this will be done when
 <code class="docutils literal notranslate"><span class="pre">.save_data()</span></code> is called.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">frb</span><span class="o">.</span><span class="n">save_data</span><span class="p">(</span><span class="n">data_list</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;tI&#39;</span><span class="p">])</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">frb</span><span class="o">.</span><span class="n">save_data</span><span class="p">(</span><span class="n">data_list</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'tI'</span><span class="p">])</span>
 </pre></div>
 </div>
 <p>This will save a .npy file called <code class="docutils literal notranslate"><span class="pre">FRB220610_tI.npy</span></code>. Multiple files will be saved depending on the list of data products

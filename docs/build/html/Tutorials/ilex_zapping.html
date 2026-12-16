@@ -1,3 +1,5 @@
+
+
 <!DOCTYPE html>
 <html class="writer-html5" lang="en" data-content_root="../">
 <head>
@@ -5,23 +7,19 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tutorial 6: Channel zapping &mdash; ILEX 1.0.0 documentation</title>
-      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
 
   
-  <!--[if lt IE 9]>
-    <script src="../_static/js/html5shiv.min.js"></script>
-  <![endif]-->
-  
-        <script src="../_static/jquery.js?v=5d32c60e"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../_static/documentation_options.js?v=8d563738"></script>
-        <script src="../_static/doctools.js?v=9a2dae69"></script>
-        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="ILEX scripts" href="ilex_scripts.html" />
+    <link rel="next" title="Dedisperse FRB data using ILEX and shrine" href="ilex_dedisperse.html" />
     <link rel="prev" title="Tutorial 5: Weighting data in time/freq" href="ilex_weighting.html" /> 
 </head>
 
@@ -59,6 +57,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#loading-in-data-with-prior-zapping">Loading in data with prior zapping</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="ilex_dedisperse.html">Extra: Dedisperse FRB data using ILEX and SHRINE</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ilex_scripts.html">ILEX scripts</a></li>
 </ul>
 </li>
@@ -100,24 +99,26 @@ that oversaturates the FRB signal in a given frequency channel/sub-band. Therefo
 to (in most cases) ignore these channels i.e. zap them from the FRB.</p>
 <p>First, lests load in our data using a .yaml file. Then plot the data</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># imports</span>
-<span class="kn">from</span> <span class="nn">ilex.frb</span> <span class="kn">import</span> <span class="n">FRB</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ilex.frb</span><span class="w"> </span><span class="kn">import</span> <span class="n">FRB</span>
 
-<span class="n">frb</span> <span class="o">=</span> <span class="n">FRB</span><span class="p">(</span><span class="s2">&quot;examples/220610.yaml&quot;</span><span class="p">)</span>
+<span class="n">frb</span> <span class="o">=</span> <span class="n">FRB</span><span class="p">(</span><span class="s2">"examples/220610.yaml"</span><span class="p">)</span>
 
 <span class="c1"># lets plot the entire dataset</span>
-<span class="n">frb</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">t_crop</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;min&quot;</span><span class="p">,</span> <span class="s2">&quot;max&quot;</span><span class="p">],</span> <span class="n">f_crop</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;min&quot;</span><span class="p">,</span> <span class="s2">&quot;max&quot;</span><span class="p">])</span>
-<span class="n">frb</span><span class="o">.</span><span class="n">plot_data</span><span class="p">(</span><span class="s2">&quot;dsI&quot;</span><span class="p">)</span>
+<span class="n">frb</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">t_crop</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"min"</span><span class="p">,</span> <span class="s2">"max"</span><span class="p">],</span> <span class="n">f_crop</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"min"</span><span class="p">,</span> <span class="s2">"max"</span><span class="p">])</span>
+<span class="n">frb</span><span class="o">.</span><span class="n">plot_data</span><span class="p">(</span><span class="s2">"dsI"</span><span class="p">)</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../_images/220610_dsI.png"><img alt="../_images/220610_dsI.png" src="../_images/220610_dsI.png" style="width: 720pt;" /></a>
+<a class="reference internal image-reference" href="../_images/220610_dsI.png"><img alt="../_images/220610_dsI.png" src="../_images/220610_dsI.png" style="width: 720pt;" />
+</a>
 <p>As you can see, there are some not so great RFI between 1150 and 1200 MHz, lets try and zap them. We can do so by
 setting the <code class="docutils literal notranslate"><span class="pre">zapchan</span></code> parameter</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">frb</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">zapchan</span> <span class="o">=</span> <span class="s2">&quot;1160:1180&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">frb</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">zapchan</span> <span class="o">=</span> <span class="s2">"1160:1180"</span><span class="p">)</span>
 
-<span class="n">frb</span><span class="o">.</span><span class="n">plot_data</span><span class="p">(</span><span class="s2">&quot;dsI&quot;</span><span class="p">)</span>
+<span class="n">frb</span><span class="o">.</span><span class="n">plot_data</span><span class="p">(</span><span class="s2">"dsI"</span><span class="p">)</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../_images/220610_dsI_zapped.png"><img alt="../_images/220610_dsI_zapped.png" src="../_images/220610_dsI_zapped.png" style="width: 720pt;" /></a>
+<a class="reference internal image-reference" href="../_images/220610_dsI_zapped.png"><img alt="../_images/220610_dsI_zapped.png" src="../_images/220610_dsI_zapped.png" style="width: 720pt;" />
+</a>
 <p>Now that RFI has been flagged and will be ignored when doing subsequent analysis, such as plotting the frequency spectra,
 fitting ect. (<strong>The</strong> <code class="docutils literal notranslate"><span class="pre">zapchan</span></code> <strong>parameter can also be set in the config file!</strong>)</p>
 </section>
@@ -127,20 +128,20 @@ fitting ect. (<strong>The</strong> <code class="docutils literal notranslate"><s
 specifies the range of frequencies (in MHz) that the user wishes to zap. For example, in the above example <code class="docutils literal notranslate"><span class="pre">zapchan</span> <span class="pre">=</span> <span class="pre">1160:1180</span></code>
 zapped all the channels between 1160 and 1180 MHz <strong>inclusive!</strong>. You can specify multiple frequency ranges to zap, which we seperate with
 <code class="docutils literal notranslate"><span class="pre">,</span></code></p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">frb</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">zapchan</span> <span class="o">=</span> <span class="s2">&quot;1160:1180, 1250:1300&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">frb</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">zapchan</span> <span class="o">=</span> <span class="s2">"1160:1180, 1250:1300"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>You can also zap single channels</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">frb</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">zapchan</span> <span class="o">=</span> <span class="s2">&quot;1250&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">frb</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">zapchan</span> <span class="o">=</span> <span class="s2">"1250"</span><span class="p">)</span>
 
 <span class="c1"># zap a single channel and a range of channels</span>
-<span class="n">frb</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">zapchan</span> <span class="o">=</span> <span class="s2">&quot;1160:1180, 1250&quot;</span><span class="p">)</span>
+<span class="n">frb</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">zapchan</span> <span class="o">=</span> <span class="s2">"1160:1180, 1250"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p><strong>NOTE: The</strong> <code class="docutils literal notranslate"><span class="pre">zapchan</span></code> <strong>string does not need to be in any particular order!</strong>.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">.zap_channels()</span></code> method allows for more utility in zapping channels. The simplest use case is appending the current <code class="docutils literal notranslate"><span class="pre">zapchan</span></code>
 string with additional frequency channels.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">frb</span><span class="o">.</span><span class="n">zap_channels</span><span class="p">(</span><span class="s2">&quot;1250:1300&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">frb</span><span class="o">.</span><span class="n">zap_channels</span><span class="p">(</span><span class="s2">"1250:1300"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>You can also zap frequency channels that are close to zero by toggling <code class="docutils literal notranslate"><span class="pre">zapzeros</span> <span class="pre">=</span> <span class="pre">True</span></code> and specifying a tolerance threshold <code class="docutils literal notranslate"><span class="pre">zapzerosmargin</span></code>.</p>
@@ -161,7 +162,8 @@ for the downsampling and <code class="docutils literal notranslate"><span class=
 </pre></div>
 </div>
 <figure class="align-default" id="id1">
-<a class="reference internal image-reference" href="../_images/interactive_zapping.png"><img alt="../_images/interactive_zapping.png" src="../_images/interactive_zapping.png" style="width: 720pt;" /></a>
+<a class="reference internal image-reference" href="../_images/interactive_zapping.png"><img alt="../_images/interactive_zapping.png" src="../_images/interactive_zapping.png" style="width: 720pt;" />
+</a>
 <figcaption>
 <p><span class="caption-text">Interactive zapping GUI. Orange patches on LHS of dynamic spectra show
 flagged channels, red lines show user defined region ready to zap.</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
@@ -181,7 +183,7 @@ by checking which frequency channels in the dynamic spectrum are set to <code cl
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="ilex_weighting.html" class="btn btn-neutral float-left" title="Tutorial 5: Weighting data in time/freq" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="ilex_scripts.html" class="btn btn-neutral float-right" title="ILEX scripts" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="ilex_dedisperse.html" class="btn btn-neutral float-right" title="Dedisperse FRB data using ILEX and shrine" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

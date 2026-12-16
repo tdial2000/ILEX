@@ -1,3 +1,5 @@
+
+
 <!DOCTYPE html>
 <html class="writer-html5" lang="en" data-content_root="../">
 <head>
@@ -5,25 +7,21 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ILEX scripts &mdash; ILEX 1.0.0 documentation</title>
-      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
 
   
-  <!--[if lt IE 9]>
-    <script src="../_static/js/html5shiv.min.js"></script>
-  <![endif]-->
-  
-        <script src="../_static/jquery.js?v=5d32c60e"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../_static/documentation_options.js?v=8d563738"></script>
-        <script src="../_static/doctools.js?v=9a2dae69"></script>
-        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
-        <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="ilex" href="../_autosummary/ilex.html" />
-    <link rel="prev" title="Tutorial 6: Channel zapping" href="ilex_zapping.html" /> 
+    <link rel="prev" title="Dedisperse FRB data using ILEX and shrine" href="ilex_dedisperse.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -55,6 +53,7 @@
 <li class="toctree-l2"><a class="reference internal" href="ilex_config.html">Tutorial 4: ILEX config files</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ilex_weighting.html">Tutorial 5: Weighting data in time/freq</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ilex_zapping.html">Tutorial 6: Channel zapping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ilex_dedisperse.html">Extra: Dedisperse FRB data using ILEX and SHRINE</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">ILEX scripts</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#quickly-plot-dynamic-spectra">Quickly plot Dynamic spectra</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#create-dynamic-spectra-from-x-and-y-polarisations">Create Dynamic spectra from X and Y polarisations</a></li>
@@ -177,9 +176,9 @@ Stokes dynamic spectrum.</p>
 <span class="go">--DMmin -1.0        # Minimum of DM [pc/cm^3] range to search over</span>
 <span class="go">--DMmax 1.0         # Maximum of DM [pc/cm^3] range to search over</span>
 <span class="go">--DMstep 0.1        # Step size of DM [pc/cm^3]</span>
-<span class="go">--fref &quot;min&quot;        # reference point along bandwidth to use as reference frequency</span>
-<span class="go">--method &quot;simple&quot;   # method to perform DM search</span>
-<span class="go">--quadfit           # Fit a quadratic to better optomise DM peak if using method = &#39;simple&#39;</span>
+<span class="go">--fref "min"        # reference point along bandwidth to use as reference frequency</span>
+<span class="go">--method "simple"   # method to perform DM search</span>
+<span class="go">--quadfit           # Fit a quadratic to better optomise DM peak if using method = 'simple'</span>
 <span class="go">--delDM             # Delta DM [pc/cm^3] to apply for dedispersion, if given will overide DM search</span>
 
 <span class="gp"># </span>shrine<span class="w"> </span>arguments
@@ -229,10 +228,11 @@ example uses the <code class="docutils literal notranslate"><span class="pre">ex
 
 <span class="gp"># </span>options
 <span class="go">--parfile filepath      # filepath of FRB config file</span>
-<span class="go">-S                      # Stokes Dynamic spectrum to plot [&quot;I&quot;, &quot;Q&quot;, &quot;U&quot;, &quot;V&quot;]</span>
+<span class="go">-S                      # Stokes Dynamic spectrum to plot ["I", "Q", "U", "V"]</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../_images/plot_interactive_example.png"><img alt="../_images/plot_interactive_example.png" src="../_images/plot_interactive_example.png" style="width: 720pt;" /></a>
+<a class="reference internal image-reference" href="../_images/plot_interactive_example.png"><img alt="../_images/plot_interactive_example.png" src="../_images/plot_interactive_example.png" style="width: 720pt;" />
+</a>
 </section>
 <section id="pulse-search">
 <h2>Pulse search<a class="headerlink" href="#pulse-search" title="Link to this heading"></a></h2>
@@ -274,9 +274,9 @@ example uses the <code class="docutils literal notranslate"><span class="pre">ex
 <span class="go">--pfN 1                         # Downsampling factor in frequency to apply when plotting dynspec</span>
 
 <span class="gp"># </span>outputs
-<span class="go">-o &quot;findfrb&quot;                    # Output prefix for files and images</span>
+<span class="go">-o "findfrb"                    # Output prefix for files and images</span>
 <span class="go">--save_data                     # Save copy of cropped Stokes dynspec files with zapped RFI channels</span>
-<span class="go">--oparfile &quot;findfrb.yaml&quot;       # Output ILEX yaml file</span>
+<span class="go">--oparfile "findfrb.yaml"       # Output ILEX yaml file</span>
 <span class="go">--cropds None                   # Crop full dynspec and only save a certain region [--cropds] centered on the located FRB [milliseconds]</span>
 </pre></div>
 </div>
@@ -319,7 +319,7 @@ example uses the <code class="docutils literal notranslate"><span class="pre">ex
 <span class="go">--omega_r 0.0           # Radiation density</span>
 <span class="go">--w -1.0                # Dark Energy Equation of State parameter (zeroth order)</span>
 <span class="go">--wa 0.0                # Dark Energy Equation of State w(t) parameter (first order)</span>
-<span class="go">--de_eos &quot;constant&quot;     # Dark Energy Equation of State quintessence model, default is constant w</span>
+<span class="go">--de_eos "constant"     # Dark Energy Equation of State quintessence model, default is constant w</span>
 
 <span class="go">-N 1000000              # Number of samples for Numerical integration</span>
 </pre></div>
@@ -350,7 +350,7 @@ cosmology.</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="ilex_zapping.html" class="btn btn-neutral float-left" title="Tutorial 6: Channel zapping" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ilex_dedisperse.html" class="btn btn-neutral float-left" title="Dedisperse FRB data using ILEX and shrine" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="../_autosummary/ilex.html" class="btn btn-neutral float-right" title="ilex" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

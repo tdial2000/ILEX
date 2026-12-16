@@ -2,9 +2,28 @@
 from matplotlib.pyplot import Line2D, rcParams
 import inspect
 from pathlib import Path
+import platformdirs
+import shutil
+
+APP_NAME = "ILEX"
+USER_FILES_DIR = Path(platformdirs.user_state_dir(APP_NAME)) / "files"
 
 
-ILEXPATH = Path(__file__).resolve().parents[1]
+# ILEXPATH = Path(__file__).resolve().parents[1]
+
+
+def __getattr__(name):
+  if name == "ILEXPATH":
+    if not USER_FILES_DIR.exists():
+      # copy files/ folder from install directory
+      installpath = Path(__file__).resolve().parents[0] / "files"
+      shutil.copytree(installpath, USER_FILES_DIR, dirs_exist_ok=True)
+    
+    val = str(Path(platformdirs.user_state_dir(APP_NAME)))
+    globals()[name] = val
+    return val
+
+  raise AttributeError(f"module '{__name__}' has no attribute '{name}'")
 
 
 class globals_:
@@ -132,3 +151,18 @@ _G.stk_colors = {"I":'k', "Q":_G.default_colors[1], "U":_G.default_colors[2], "V
 ## constants
 c = 2.997924538e8       # Speed of light [m/s]
 kDM = 4.14938e3         # DM constants
+
+
+
+
+
+
+
+
+
+
+# Automatically include all non-private module names plus "MY_GLOBAL"
+__all__ = [
+    *[k for k in globals() if not k.startswith("_")],
+    "ILEXPATH",
+]

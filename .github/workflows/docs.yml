@@ -40,9 +40,9 @@ jobs:
       - name: Build HTML
         run: | 
           cd docs/
-          rm source/_autosummary/ilex.*
+          rm -rf build source/_autosummary
           sphinx-apidoc -P -o ./source ../ilex
           make html
       - name: Run ghp-import
-        run: | 
-          ghp-import -n -p -f docs/build/html 
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: ghp-import -n -p -f docs/build/html 
